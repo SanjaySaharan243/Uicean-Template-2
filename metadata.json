@@ -1,0 +1,6 @@
+{
+  "name": "Cadence — Organize your projects in time",
+  "description": "A calm, time-first project workspace that brings every file, note, conversation, and to-do onto one living calendar timeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

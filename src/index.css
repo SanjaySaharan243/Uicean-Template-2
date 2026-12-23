@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #ffffff;
+  --color-canvas-subtle: #f7f7f5;
+  --color-surface: #fbfbfa;
+  --color-ink: #151517;
+  --color-ink-secondary: #57575e;
+  --color-ink-muted: #787880;
+  --color-hairline: rgba(21, 21, 23, 0.08);
+  --color-hairline-strong: rgba(21, 21, 23, 0.14);
+  --color-lime-glow: #efff73;
+  --color-lime-soft: #f4ff9e;
+  --color-lime-deep: #c7e024;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.hero-ruled-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(21, 21, 23, 0.032) 0px,
+    rgba(21, 21, 23, 0.032) 1px,
+    transparent 1px,
+    transparent 36px
+  );
+}
+
+.floating-tile {
+  background: linear-gradient(155deg, #ffffff 0%, #f5f5f3 100%);
+  box-shadow:
+    0 24px 48px -12px rgba(21, 21, 23, 0.12),
+    0 8px 18px -6px rgba(21, 21, 23, 0.06),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 4px rgba(21, 21, 23, 0.03);
+  border: 1px solid rgba(21, 21, 23, 0.05);
+}
+
+.workspace-window-shadow {
+  box-shadow:
+    0 40px 90px -24px rgba(21, 21, 23, 0.13),
+    0 12px 32px -12px rgba(21, 21, 23, 0.06),
+    0 0 0 1px rgba(21, 21, 23, 0.07);
+}
+
+.cta-final-glow {
+  background:
+    radial-gradient(65% 85% at 78% 95%, rgba(239, 255, 115, 0.36) 0%, rgba(239, 255, 115, 0.1) 42%, transparent 72%),
+    radial-gradient(50% 60% at 15% 15%, rgba(255, 255, 255, 0.09) 0%, transparent 65%),
+    #141416;
+}
+
+@keyframes gentle-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes gentle-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(8deg);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0) rotate(5deg);
+  }
+}
+
+@keyframes gentle-float-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-9deg);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(-6deg);
+  }
+}
+
+@keyframes gentle-float-d {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(7deg);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0) rotate(10deg);
+  }
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes drawer-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-float-a {
+  animation: gentle-float-a 7.2s ease-in-out infinite;
+}
+.animate-float-b {
+  animation: gentle-float-b 8.4s ease-in-out infinite;
+}
+.animate-float-c {
+  animation: gentle-float-c 6.8s ease-in-out infinite;
+}
+.animate-float-d {
+  animation: gentle-float-d 7.8s ease-in-out infinite;
+}
+.animate-modal {
+  animation: modal-enter 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.animate-drawer {
+  animation: drawer-enter 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-a,
+  .animate-float-b,
+  .animate-float-c,
+  .animate-float-d,
+  .animate-modal,
+  .animate-drawer {
+    animation: none;
+  }
+}
